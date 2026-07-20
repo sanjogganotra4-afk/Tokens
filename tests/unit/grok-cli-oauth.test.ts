@@ -7,7 +7,7 @@ const { getGrokBuildClientVersion } = await import("@omniroute/open-sse/config/g
 const { resolvePublicCred } = await import("@omniroute/open-sse/utils/publicCreds");
 
 const GROK_CLI_SCOPE =
-  "openid profile email offline_access grok-cli:access api:access conversations:read conversations:write";
+  "openid profile email offline_access grok-cli:access api:access conversations:read conversations:write workspaces:read workspaces:write";
 
 test("Grok Build OAuth Provider - config", () => {
   assert.ok(grokCli.config.clientId, "clientId should be defined");
@@ -19,6 +19,7 @@ test("Grok Build OAuth Provider - config", () => {
     "clientId must resolve from the embedded grok_id default"
   );
   assert.equal(grokCli.config.tokenUrl, "https://auth.x.ai/oauth2/token");
+  assert.equal(getGrokBuildClientVersion(), "0.2.106");
 });
 
 test("publicCreds: grok_id embedded default is present and decodes", () => {

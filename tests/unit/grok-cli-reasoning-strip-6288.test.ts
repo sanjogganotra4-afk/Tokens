@@ -72,7 +72,7 @@ test("grok-cli applies official Responses defaults without mutating client input
 
   assert.equal(out.store, false);
   assert.deepEqual(out.include, ["file_search_call.results", "reasoning.encrypted_content"]);
-  assert.equal("reasoning" in out, false);
+  assert.deepEqual(out.reasoning, { effort: "high" });
   assert.deepEqual(body, {
     model: "grok-4.5",
     input: [],
@@ -111,5 +111,5 @@ test("grok-cli preserves an explicit Responses reasoning summary", () => {
     {} as never
   ) as Record<string, unknown>;
 
-  assert.deepEqual(out.reasoning, { summary: "concise" });
+  assert.deepEqual(out.reasoning, { summary: "concise", effort: "high" });
 });

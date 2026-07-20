@@ -9,6 +9,7 @@
 import { PROVIDERS } from "../config/constants.ts";
 import {
   getGrokBuildSessionHeaders,
+  GROK_BUILD_DEFAULT_REASONING_EFFORT,
   GROK_BUILD_REASONING_INCLUDE,
   GROK_BUILD_RESPONSES_URL,
   GROK_BUILD_TOKEN_URL,
@@ -65,11 +66,14 @@ function normalizeGrokBuildReasoning(
   model: string
 ): Record<string, unknown> | null {
   const reasoning = asRequestRecord(value);
+  const hasExplicitEffort = Object.prototype.hasOwnProperty.call(reasoning, "effort");
   if (!GROK_BUILD_SUPPORTED_REASONING_EFFORTS.has(String(reasoning.effort))) {
     delete reasoning.effort;
   }
   if (model === "grok-composer-2.5-fast") {
     delete reasoning.effort;
+  } else if (model === "grok-4.5" && !hasExplicitEffort) {
+    reasoning.effort = GROK_BUILD_DEFAULT_REASONING_EFFORT;
   }
   return Object.keys(reasoning).length > 0 ? reasoning : null;
 }
